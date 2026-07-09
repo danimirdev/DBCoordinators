@@ -13,6 +13,11 @@ import Combine
 /// `NavigationContext`, and the presentation identity used by
 /// `findTop()`. The typed-result `Coordinator` protocol refines this
 /// one.
+///
+/// Isolation: coordinators are `@MainActor`-bound because they mutate
+/// navigation state (which is always main-thread-isolated). Downstream
+/// subclasses inherit the isolation automatically.
+@MainActor
 public protocol AnyCoordinator: AnyObject {
 
     /// Owning parent, or `nil` when the coordinator is the root (or not

@@ -22,7 +22,6 @@ final class ModalPresentationTests: XCTestCase {
         return (state, context)
     }
 
-    // T018
     func testFirstPresentSucceeds() {
         let (state, ctx) = makeContext()
         let request = ModalRequest(style: .sheet, content: { AnyView(Text("Hi")) })

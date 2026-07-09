@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 
 import PackageDescription
 
@@ -14,11 +14,31 @@ let package = Package(
         .library(name: "CoordinatorsSwiftUI", targets: ["CoordinatorsSwiftUI"])
     ],
     targets: [
-        .target(name: "Coordinators"),
-        .target(name: "CoordinatorsUIKit", dependencies: ["Coordinators"]),
-        .target(name: "CoordinatorsSwiftUI", dependencies: ["Coordinators"]),
-        .testTarget(name: "CoordinatorsTests", dependencies: ["Coordinators"]),
-        .testTarget(name: "CoordinatorsUIKitTests", dependencies: ["CoordinatorsUIKit"]),
-        .testTarget(name: "CoordinatorsSwiftUITests", dependencies: ["CoordinatorsSwiftUI"])
+        .target(name: "Coordinators", swiftSettings: [.swiftLanguageMode(.v5)]),
+        .target(
+            name: "CoordinatorsUIKit",
+            dependencies: ["Coordinators"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .target(
+            name: "CoordinatorsSwiftUI",
+            dependencies: ["Coordinators"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .testTarget(
+            name: "CoordinatorsTests",
+            dependencies: ["Coordinators"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .testTarget(
+            name: "CoordinatorsUIKitTests",
+            dependencies: ["CoordinatorsUIKit"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .testTarget(
+            name: "CoordinatorsSwiftUITests",
+            dependencies: ["CoordinatorsSwiftUI"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        )
     ]
 )

@@ -1,0 +1,34 @@
+name: SwiftUIExample
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+# References the DBCoordinators package two directories up (the repo root).
+packages:
+  DBCoordinators:
+    path: ../..
+
+targets:
+  SwiftUIExample:
+    type: application
+    platform: iOS
+    sources:
+      - SwiftUIExample
+    dependencies:
+      - package: DBCoordinators
+        product: Coordinators
+      - package: DBCoordinators
+        product: CoordinatorsSwiftUI
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.SwiftUIExample
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"

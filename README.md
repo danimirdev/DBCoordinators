@@ -30,4 +30,9 @@ The 011-dbcoordinators-advanced-patterns milestone introduced the following brea
 
 No other existing public surface is breaking. New additions (`AnyCoordinator`, `findTop()`, navigation helpers, `CoordinatorError`, `TabContainerCoordinator`, tab drivers, `finish` auto-dismiss, `NavigationContext.presentedChild`) are source-compatible — consumers can adopt incrementally.
 
-See `specs/011-dbcoordinators-advanced-patterns/quickstart.md` for usage snippets.
+## Example app
+
+See [`Examples/`](Examples/) for two runnable iOS apps — one SwiftUI, one UIKit —
+that exercise the coordinator core (list → detail, modal, tabs, deep link).
+Generate a project with `cd Examples/SwiftUIExample && xcodegen generate` (or
+`Examples/UIKitExample`).

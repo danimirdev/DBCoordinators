@@ -15,6 +15,7 @@ import CoordinatorsUIKit
 
 private final class SampleLeaf: BaseCoordinator<Void> {}
 
+@MainActor
 final class SampleTabFlowTests: XCTestCase {
 
     func testTabSelectionDrivesFindTop() throws {

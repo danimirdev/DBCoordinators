@@ -10,6 +10,7 @@ import XCTest
 
 private final class HelperCoord: BaseCoordinator<Void> {}
 
+@MainActor
 final class CoordinatorNavigationHelpersTests: XCTestCase {
 
     func testPushForwardsWithAnimatedTrueByDefault() {

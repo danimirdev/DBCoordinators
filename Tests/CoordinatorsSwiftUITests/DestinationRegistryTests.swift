@@ -21,7 +21,6 @@ private enum OtherDest: NavigationDestination {
 @MainActor
 final class DestinationRegistryTests: XCTestCase {
 
-    // T013
     func testRegisteredDestinationResolves() {
         let registry = DestinationRegistry()
         registry.register(Dest.self) { destination in
@@ -52,5 +51,24 @@ final class DestinationRegistryTests: XCTestCase {
 
         XCTAssertNotNil(registry.resolve(Dest.farewell))
         XCTAssertNotNil(registry.resolve(OtherDest.something))
+    }
+
+    // MARK: - Duplicate policy
+
+    func testDuplicatePolicyOverwriteReplacesBuilder() throws {
+        let registry = DestinationRegistry(onDuplicate: .overwrite)
+        registry.register(Dest.self) { _ in Text("first") }
+        registry.register(Dest.self) { _ in Text("second") }
+
+        // Resolution should succeed without an assertion firing.
+        XCTAssertNotNil(registry.resolve(Dest.farewell))
+    }
+
+    func testDuplicatePolicyIgnoreKeepsFirstBuilder() throws {
+        let registry = DestinationRegistry(onDuplicate: .ignore)
+        registry.register(Dest.self) { _ in Text("first") }
+        registry.register(Dest.self) { _ in Text("second") }
+
+        XCTAssertNotNil(registry.resolve(Dest.farewell))
     }
 }

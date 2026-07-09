@@ -24,7 +24,6 @@ final class SwiftUINavigationContextPushPopTests: XCTestCase {
         return (state, context)
     }
 
-    // T011
     func testPushAppendsToPath() {
         let (state, ctx) = makeContext()
 

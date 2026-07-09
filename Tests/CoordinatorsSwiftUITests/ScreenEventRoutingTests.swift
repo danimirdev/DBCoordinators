@@ -65,7 +65,7 @@ private final class RoutingCoordinator: BaseCoordinator<Void> {
 @MainActor
 final class ScreenEventRoutingTests: XCTestCase {
 
-    // T030 — screen events route to correct destinations
+    // Screen events route to correct destinations
     func testItemSelectedEventPushesDetail() {
         let state = NavigationState(root: Dest.root)
         let ctx = SwiftUINavigationContext(state: state, registry: DestinationRegistry())
@@ -94,7 +94,7 @@ final class ScreenEventRoutingTests: XCTestCase {
 @MainActor
 final class ScreenPreviewabilityTests: XCTestCase {
 
-    // T031 — a screen can be instantiated with a stubbed event sink, no coordinator needed
+    // A screen can be instantiated with a stubbed event sink, no coordinator needed
     func testModuleCanEmitEventsWithoutCoordinator() {
         let module = MockListModule()
         var received: ListEvent?

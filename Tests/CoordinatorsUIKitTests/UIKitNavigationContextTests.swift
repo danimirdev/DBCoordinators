@@ -11,6 +11,7 @@ import UIKit
 @testable import CoordinatorsUIKit
 @testable import Coordinators
 
+@MainActor
 final class UIKitNavigationContextTests: XCTestCase {
 
     func testPushDowncastsAndPushes() {

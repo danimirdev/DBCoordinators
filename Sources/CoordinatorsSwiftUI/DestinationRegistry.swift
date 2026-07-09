@@ -17,9 +17,25 @@ public final class DestinationRegistry {
 
     public typealias Builder = (any NavigationDestination) -> AnyView
 
+    /// Policy applied when `register(_:view:)` is called for a type that
+    /// already has a builder.
+    public enum DuplicatePolicy: Sendable {
+        /// `assertionFailure` in DEBUG, keep the existing builder in release.
+        /// Default — preserves the historical behavior.
+        case assert
+        /// Silently replace the previous builder. Useful in tests that
+        /// re-register destinations between runs.
+        case overwrite
+        /// Silently keep the existing builder.
+        case ignore
+    }
+
+    private let duplicatePolicy: DuplicatePolicy
     private var builders: [ObjectIdentifier: Builder] = [:]
 
-    public init() {}
+    public init(onDuplicate: DuplicatePolicy = .assert) {
+        self.duplicatePolicy = onDuplicate
+    }
 
     public func register<D: NavigationDestination, V: View>(
         _ destinationType: D.Type,
@@ -27,7 +43,15 @@ public final class DestinationRegistry {
     ) {
         let key = ObjectIdentifier(destinationType)
         if builders[key] != nil {
-            assertionFailure("Duplicate registration for destination type \(destinationType)")
+            switch duplicatePolicy {
+            case .assert:
+                assertionFailure("Duplicate registration for destination type \(destinationType)")
+                return
+            case .ignore:
+                return
+            case .overwrite:
+                break
+            }
         }
         builders[key] = { destination in
             guard let typed = destination as? D else {
@@ -43,12 +67,4 @@ public final class DestinationRegistry {
         let key = ObjectIdentifier(type(of: destination))
         return builders[key]?(destination)
     }
-
-    /// Test-only reset. Available only in DEBUG to keep production callers
-    /// from accidentally clearing registrations.
-    #if DEBUG
-    internal func reset() {
-        builders.removeAll()
-    }
-    #endif
 }

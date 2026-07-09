@@ -21,6 +21,9 @@ final class MockNavigationContext: NavigationContext {
     private(set) var dismissCallCount = 0
     private(set) var dismissAnimatedFlags: [Bool] = []
     private(set) var dismissCompletions: [(() -> Void)?] = []
+    private(set) var replacePathCallCount = 0
+    private(set) var replacePathScreens: [[AnyObject]] = []
+    private(set) var replacePathAnimatedFlags: [Bool] = []
 
     var presentedChild: AnyObject?
 
@@ -53,5 +56,11 @@ final class MockNavigationContext: NavigationContext {
         dismissCompletions.append(completion)
         presentedChild = nil
         completion?()
+    }
+
+    func replacePath(_ screens: [AnyObject], animated: Bool) {
+        replacePathCallCount += 1
+        replacePathScreens.append(screens)
+        replacePathAnimatedFlags.append(animated)
     }
 }

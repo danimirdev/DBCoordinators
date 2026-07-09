@@ -18,7 +18,6 @@ private enum TestDestination: NavigationDestination {
 @MainActor
 final class NavigationStateTests: XCTestCase {
 
-    // T010
     func testInitialState() {
         let state = NavigationState(root: TestDestination.root)
 

@@ -10,6 +10,7 @@ import Combine
 import Foundation
 @testable import Coordinators
 
+@MainActor
 final class MockScreenModuleTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()
@@ -19,7 +20,7 @@ final class MockScreenModuleTests: XCTestCase {
         super.tearDown()
     }
 
-    // T033: MockScreenModule can emit arbitrary events
+    // MockScreenModule can emit arbitrary events
     func testMockScreenModuleEmitsEvents() {
         let module = MockScreenModule<String>()
         var received: [String] = []

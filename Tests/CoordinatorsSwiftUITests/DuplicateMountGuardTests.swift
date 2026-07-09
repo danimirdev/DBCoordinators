@@ -15,7 +15,7 @@ private enum Dest: NavigationDestination {
 @MainActor
 final class DuplicateMountGuardTests: XCTestCase {
 
-    // T038 — release-mode behavior of the mount token:
+    // Release-mode behavior of the mount token:
     // Once claimed, a different mount id must not overwrite it.
     func testMountTokenIsClaimedOnce() {
         let state = NavigationState(root: Dest.root)

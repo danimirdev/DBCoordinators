@@ -24,6 +24,7 @@ private final class FakeTab: BaseCoordinator<Void>, TabContainerCoordinator {
     }
 }
 
+@MainActor
 final class CoordinatorTopSearchTests: XCTestCase {
 
     func testSingleCoordinatorReturnsSelf() {
