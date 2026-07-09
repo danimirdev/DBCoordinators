@@ -11,9 +11,10 @@ import UIKit
 @testable import CoordinatorsUIKit
 @testable import Coordinators
 
+@MainActor
 final class NavigationBarConfigurationUIKitTests: XCTestCase {
 
-    // T041: applyNavigationBarConfiguration sets correct items for LTR
+    // ApplyNavigationBarConfiguration sets correct items for LTR
     func testApplyConfigurationLTR() {
         let viewController = UIViewController()
         let leading = UIBarButtonItem(title: "Back", style: .plain, target: nil, action: nil)
@@ -36,7 +37,7 @@ final class NavigationBarConfigurationUIKitTests: XCTestCase {
         XCTAssertTrue(viewController.navigationItem.titleView === titleView)
     }
 
-    // T042: applyNavigationBarConfiguration swaps items for RTL
+    // ApplyNavigationBarConfiguration swaps items for RTL
     func testApplyConfigurationRTL() {
         let viewController = UIViewController()
         let leading = UIBarButtonItem(title: "Back", style: .plain, target: nil, action: nil)

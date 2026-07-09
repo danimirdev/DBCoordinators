@@ -18,7 +18,7 @@ private enum Dest: NavigationDestination {
 @MainActor
 final class DeepLinkTests: XCTestCase {
 
-    // T012 — atomic replacement for FR-011 / SC-006.
+    // Atomic replacement for FR-011 / SC-006.
     func testReplacePathAssignsInASingleMutation() {
         let state = NavigationState(root: Dest.root)
         let ctx = SwiftUINavigationContext(state: state, registry: DestinationRegistry())

@@ -28,6 +28,7 @@ private final class StartTestCoordinator: BaseCoordinator<TestResult> {
 
 // MARK: - Tests
 
+@MainActor
 final class BaseCoordinatorStartTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()

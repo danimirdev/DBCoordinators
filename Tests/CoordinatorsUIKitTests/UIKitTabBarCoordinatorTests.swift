@@ -13,6 +13,7 @@ import UIKit
 
 private final class Leaf: BaseCoordinator<Void> {}
 
+@MainActor
 final class UIKitTabBarCoordinatorTests: XCTestCase {
 
     func testSelectedIndexReflectsTabBarController() throws {

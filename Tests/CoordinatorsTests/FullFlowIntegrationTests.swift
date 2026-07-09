@@ -75,6 +75,7 @@ private final class IntegrationAuthCoordinator: BaseCoordinator<AuthResult> {
 
 // MARK: - Tests
 
+@MainActor
 final class FullFlowIntegrationTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()

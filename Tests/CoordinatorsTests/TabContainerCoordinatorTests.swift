@@ -25,6 +25,7 @@ private final class FakeTab: BaseCoordinator<Void>, TabContainerCoordinator {
 
 private final class Leaf: BaseCoordinator<Void> {}
 
+@MainActor
 final class TabContainerCoordinatorTests: XCTestCase {
 
     func testSelectedChildReturnsChildAtSelectedIndex() throws {

@@ -47,7 +47,7 @@ final class ChildCoordinatorSharedStackTests: XCTestCase {
         super.tearDown()
     }
 
-    // T023 — parent starts child sharing the stack
+    // Parent starts child sharing the stack
     func testStartChildAddsItToChildren() {
         let state = NavigationState(root: Dest.root)
         let ctx = SwiftUINavigationContext(state: state, registry: DestinationRegistry())
@@ -98,7 +98,7 @@ final class ChildCoordinatorSharedStackTests: XCTestCase {
 @MainActor
 final class ChildCoordinatorModalStackTests: XCTestCase {
 
-    // T024 — child presented as modal with its own inner state
+    // Child presented as modal with its own inner state
     func testChildAsModalCreatesInnerStateAndRegistersActiveModal() {
         let parentState = NavigationState(root: Dest.root)
         let parentCtx = SwiftUINavigationContext(state: parentState, registry: DestinationRegistry())
@@ -142,7 +142,7 @@ final class ChildCoordinatorModalStackTests: XCTestCase {
 @MainActor
 final class ChildCoordinatorMemoryTests: XCTestCase {
 
-    // T025 — verify no retain cycles: after finish + remove, child deallocates
+    // Verify no retain cycles: after finish + remove, child deallocates
     func testChildDeallocatesAfterFinishAndRemoval() {
         let state = NavigationState(root: Dest.root)
         let ctx = SwiftUINavigationContext(state: state, registry: DestinationRegistry())

@@ -5,14 +5,26 @@
 //  Created by Danimir Bermudez Villasmil on 15/4/26.
 //
 
+import os
+
+private let coordinatorLogger = Logger(subsystem: "DBCoordinators", category: "navigation")
+
+/// Logs a misuse (navigation helper called with `nil` context) and fires an
+/// `assertionFailure` in DEBUG so tests catch it. In release builds the log
+/// remains so field diagnostics are possible.
+private func reportMissingContext(_ api: String) {
+    coordinatorLogger.error("\(api, privacy: .public) called on coordinator with nil navigationContext")
+    assertionFailure("\(api) called on coordinator with nil navigationContext")
+}
+
 /// Ergonomic navigation helpers on any coordinator. All helpers forward to
-/// `navigationContext`; when `navigationContext` is `nil` they are no-ops in
-/// release builds and trigger `assertionFailure` in DEBUG.
+/// `navigationContext`; when `navigationContext` is `nil` they log an error
+/// through `os.Logger` and (in DEBUG) fire `assertionFailure`.
 public extension AnyCoordinator {
 
     func push(_ screen: AnyObject, animated: Bool = true) {
         guard let context = navigationContext else {
-            assertionFailure("push called on coordinator with nil navigationContext")
+            reportMissingContext("push")
             return
         }
         context.push(screen, animated: animated)
@@ -20,7 +32,7 @@ public extension AnyCoordinator {
 
     func pop(animated: Bool = true) {
         guard let context = navigationContext else {
-            assertionFailure("pop called on coordinator with nil navigationContext")
+            reportMissingContext("pop")
             return
         }
         context.pop(animated: animated)
@@ -28,7 +40,7 @@ public extension AnyCoordinator {
 
     func popToRoot(animated: Bool = true) {
         guard let context = navigationContext else {
-            assertionFailure("popToRoot called on coordinator with nil navigationContext")
+            reportMissingContext("popToRoot")
             return
         }
         context.popToRoot(animated: animated)
@@ -36,7 +48,7 @@ public extension AnyCoordinator {
 
     func present(_ screen: AnyObject, animated: Bool = true) {
         guard let context = navigationContext else {
-            assertionFailure("present called on coordinator with nil navigationContext")
+            reportMissingContext("present")
             return
         }
         context.present(screen, animated: animated)
@@ -44,7 +56,7 @@ public extension AnyCoordinator {
 
     func dismiss(animated: Bool = true, completion: (() -> Void)? = nil) {
         guard let context = navigationContext else {
-            assertionFailure("dismiss called on coordinator with nil navigationContext")
+            reportMissingContext("dismiss")
             completion?()
             return
         }

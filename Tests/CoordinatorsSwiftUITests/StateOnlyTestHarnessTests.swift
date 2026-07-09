@@ -22,7 +22,7 @@ private enum ListEvent {
 @MainActor
 final class StateOnlyTestHarnessTests: XCTestCase {
 
-    // T034 — mirror quickstart §10: drive a coordinator, assert via state only
+    // Mirror quickstart §10: drive a coordinator, assert via state only
     func testCoordinatorPushesDetailOnSelection() {
         let state = NavigationState(root: Dest.list)
         let registry = DestinationRegistry()

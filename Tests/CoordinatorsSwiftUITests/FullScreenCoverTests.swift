@@ -16,7 +16,6 @@ private enum Dest: NavigationDestination {
 @MainActor
 final class FullScreenCoverTests: XCTestCase {
 
-    // T019
     func testFullScreenCoverStoresStyle() {
         let state = NavigationState(root: Dest.root)
         let ctx = SwiftUINavigationContext(state: state, registry: DestinationRegistry())

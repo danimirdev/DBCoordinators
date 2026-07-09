@@ -11,7 +11,7 @@ import Foundation
 
 final class NavigationBarConfigurationTests: XCTestCase {
 
-    // T038: NavigationBarConfiguration stores leading items, trailing items, and title view
+    // NavigationBarConfiguration stores leading items, trailing items, and title view
     func testStoresLeadingItems() {
         let item1 = NSObject()
         let item2 = NSObject()

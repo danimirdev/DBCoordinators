@@ -66,9 +66,7 @@ open class BaseCoordinator<Result>: Coordinator {
     ) {
         // 1. Recursively clean grandchildren first.
         for child in children {
-            if let baseChild = child as? BaseCoordinatorCleanable {
-                baseChild.cleanForParentFinish()
-            }
+            (child as? BaseCoordinatorInternal)?.cleanForParentFinish()
         }
 
         // 2. Emit the result and complete the subject.
@@ -80,9 +78,7 @@ open class BaseCoordinator<Result>: Coordinator {
         children.removeAll()
 
         // 4. Remove self from parent.
-        if let parent = parent as? BaseCoordinatorCleanable {
-            parent.detachChild(self)
-        }
+        (parent as? BaseCoordinatorInternal)?.detachChild(self)
         parent = nil
 
         // 5. Optionally dismiss the navigation context.
@@ -98,50 +94,41 @@ open class BaseCoordinator<Result>: Coordinator {
     /// - Throws: `CoordinatorError.duplicateChild` if the same child is
     ///   added twice; `CoordinatorError.alreadyParented` if the child is
     ///   already owned by a different parent.
-    public func addChild(_ coordinator: AnyCoordinator) throws {
+    public func addChild(_ coordinator: AnyCoordinator) throws(CoordinatorError) {
         if children.contains(where: { $0 === coordinator }) {
-            throw CoordinatorError.duplicateChild
+            throw .duplicateChild
         }
         if let existingParent = coordinator.parent, existingParent !== self {
-            throw CoordinatorError.alreadyParented
+            throw .alreadyParented
         }
 
-        if let base = coordinator as? BaseCoordinatorParentLinkable {
-            base.setParent(self)
-        }
+        (coordinator as? BaseCoordinatorInternal)?.setParent(self)
         children.append(coordinator)
     }
 
     /// Releases a specific child coordinator. Idempotent.
     public func removeChild(_ coordinator: AnyCoordinator) {
         children.removeAll { $0 === coordinator }
-        if let base = coordinator as? BaseCoordinatorParentLinkable {
-            base.setParent(nil)
-        }
+        (coordinator as? BaseCoordinatorInternal)?.setParent(nil)
     }
 }
 
 // MARK: - Internal cascading helpers
 
-/// Internal protocol used by `finish(_:)` to recurse into grandchildren
-/// without a generic-over-Result constraint.
-protocol BaseCoordinatorCleanable: AnyCoordinator {
+/// Internal escape-hatch protocol used by `BaseCoordinator` to operate on
+/// children/parents without a generic-over-`Result` constraint. Consolidates
+/// cascade cleanup, detachment, and parent wiring into a single conformance.
+protocol BaseCoordinatorInternal: AnyCoordinator {
     func cleanForParentFinish()
     func detachChild(_ child: AnyCoordinator)
-}
-
-/// Internal protocol for parent-pointer wiring.
-protocol BaseCoordinatorParentLinkable: AnyCoordinator {
     func setParent(_ parent: AnyCoordinator?)
 }
 
-extension BaseCoordinator: BaseCoordinatorCleanable, BaseCoordinatorParentLinkable {
+extension BaseCoordinator: BaseCoordinatorInternal {
 
     func cleanForParentFinish() {
         for child in children {
-            if let baseChild = child as? BaseCoordinatorCleanable {
-                baseChild.cleanForParentFinish()
-            }
+            (child as? BaseCoordinatorInternal)?.cleanForParentFinish()
         }
         onFinish.send(completion: .finished)
         cancellables.removeAll()

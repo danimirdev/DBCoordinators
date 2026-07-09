@@ -46,6 +46,22 @@ public final class UIKitNavigationContext: NavigationContext {
         navigationController.dismiss(animated: animated, completion: completion)
     }
 
+    /// Overrides the default implementation to use
+    /// `UINavigationController.setViewControllers(_:animated:)`, which
+    /// performs the stack replacement in a single animated transition.
+    public func replacePath(_ screens: [AnyObject], animated: Bool) {
+        var viewControllers: [UIViewController] = []
+        viewControllers.reserveCapacity(screens.count)
+        for screen in screens {
+            guard let viewController = screen as? UIViewController else {
+                assertionFailure("Expected UIViewController, got \(type(of: screen))")
+                return
+            }
+            viewControllers.append(viewController)
+        }
+        navigationController.setViewControllers(viewControllers, animated: animated)
+    }
+
     public var presentedChild: AnyObject? {
         navigationController.presentedViewController
     }

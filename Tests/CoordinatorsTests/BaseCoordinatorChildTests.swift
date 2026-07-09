@@ -38,6 +38,7 @@ private final class GrandchildCoordinator: BaseCoordinator<GrandchildResult> {
 
 // MARK: - Tests
 
+@MainActor
 final class BaseCoordinatorChildTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()

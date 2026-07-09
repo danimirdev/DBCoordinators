@@ -63,3 +63,7 @@ fastlane/test_output
 
 # MacOS
 .DS_Store
+
+# Example apps: each .xcodeproj is generated from a project.yml via XcodeGen,
+# so it is not versioned. Run `xcodegen generate` in the project's folder.
+Examples/**/*.xcodeproj/

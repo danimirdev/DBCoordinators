@@ -9,6 +9,7 @@ import XCTest
 import Foundation
 @testable import Coordinators
 
+@MainActor
 final class MockNavigationContextTests: XCTestCase {
 
     func testPushRecordsCallAndScreen() {

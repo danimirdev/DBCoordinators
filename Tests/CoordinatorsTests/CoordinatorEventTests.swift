@@ -9,6 +9,7 @@ import XCTest
 import Combine
 @testable import Coordinators
 
+@MainActor
 final class CoordinatorEventTests: XCTestCase {
 
     private var cancellables = Set<AnyCancellable>()
@@ -18,7 +19,7 @@ final class CoordinatorEventTests: XCTestCase {
         super.tearDown()
     }
 
-    // T027: coordinator subscribes to MockScreenModule events and pushes new screen
+    // Coordinator subscribes to MockScreenModule events and pushes new screen
     func testCoordinatorPushesScreenOnNextEvent() {
         let mockNav = MockNavigationContext()
         let module = MockScreenModule<TestFlowEvent>()
@@ -31,7 +32,7 @@ final class CoordinatorEventTests: XCTestCase {
         XCTAssertEqual(mockNav.pushCallCount, 2) // pushed next screen
     }
 
-    // T028: coordinator finishes its flow when screen module emits completion event
+    // Coordinator finishes its flow when screen module emits completion event
     func testCoordinatorFinishesOnCompleteEvent() {
         let mockNav = MockNavigationContext()
         let module = MockScreenModule<TestFlowEvent>()
@@ -64,7 +65,7 @@ final class CoordinatorEventTests: XCTestCase {
         XCTAssertEqual(receivedResult, .cancelled)
     }
 
-    // T029: coordinator handles events from multiple screen modules correctly
+    // Coordinator handles events from multiple screen modules correctly
     func testCoordinatorHandlesMultipleModules() {
         let mockNav = MockNavigationContext()
         let module1 = MockScreenModule<TestFlowEvent>()

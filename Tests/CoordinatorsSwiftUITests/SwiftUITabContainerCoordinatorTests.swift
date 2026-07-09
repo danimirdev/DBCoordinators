@@ -11,6 +11,7 @@ import XCTest
 
 private final class Leaf: BaseCoordinator<Void> {}
 
+@MainActor
 final class SwiftUITabContainerCoordinatorTests: XCTestCase {
 
     func testDefaultSelectedIndexIsZero() {
